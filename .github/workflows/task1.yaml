@@ -6,12 +6,24 @@ on:
       - main
 
 jobs:
-  task_1:
+  build:
     runs-on: ubuntu-latest
-    container: python:3.13
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Run unittest
+        run: python -m unittest test_main.py -v
 
       - name: Print Message
         run: echo "Hello, CI with GitHub Actions!"
