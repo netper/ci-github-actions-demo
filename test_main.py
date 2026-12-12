@@ -1,5 +1,5 @@
 import unittest
-from app import format_status
+from main import format_status
 
 
 class TestGitHubStatus(unittest.TestCase):
