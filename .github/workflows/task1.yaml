@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: [3.7,3.8,3.9,3.10]
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -15,7 +18,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          python-version: ${{ matrix.python }}
 
       - name: Install dependencies
         run: |
@@ -24,6 +27,3 @@ jobs:
 
       - name: Run unittest
         run: python -m unittest test_main.py -v
-
-      - name: Print Message
-        run: echo "Hello, CI with GitHub Actions!"
