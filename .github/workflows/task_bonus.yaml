@@ -1,0 +1,18 @@
+name: Task_bonus
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  task_bonus:
+    runs-on: self-hosted    
+    runs-on: ubuntu-latest
+    container: python:3.13
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Print Message
+        run: echo "Hello, CI with GitHub Actions!"
