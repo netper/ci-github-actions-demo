@@ -8,7 +8,6 @@ on:
 jobs:
   task_1:
     runs-on: ubuntu-latest
-    container: python:3.13
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
