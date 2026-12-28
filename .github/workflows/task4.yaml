@@ -1,0 +1,31 @@
+name: Task1
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: self-hosted
+    container: 
+      image: ubuntu:22.04
+    strategy:
+      matrix:
+        python: ['3.7','3.8','3.9','3.10']
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Run unittest
+        run: python -m unittest test_main.py -v
