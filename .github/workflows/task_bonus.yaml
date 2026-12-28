@@ -8,7 +8,6 @@ on:
 jobs:
   task_bonus:
     runs-on: self-hosted    
-    runs-on: ubuntu-latest
     container: python:3.13
     steps:
       - name: Checkout code
